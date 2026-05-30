@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Search Cebu jeepney route codes, destinations, and waypoints." />
+  <title>Cebu Jeepney Routes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <nav class="topbar" aria-label="App header">
+        <div class="brand-mark">CJ</div>
+        <div>
+          <p class="eyebrow">Metro Cebu commute guide</p>
+          <h1>Cebu Jeepney Routes</h1>
+        </div>
+      </nav>
+
+      <section class="search-panel" aria-label="Search routes">
+        <label for="searchInput">Search route code, destination, or landmark</label>
+        <div class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Try 04L, Ayala, Colon, IT Park, Talamban..." autocomplete="off" />
+          <button id="clearSearch" type="button" aria-label="Clear search">×</button>
+        </div>
+        <div class="quick-filters" id="quickFilters" aria-label="Popular destination filters"></div>
+      </section>
+    </header>
+
+    <main class="content-grid">
+      <section class="route-list-section" aria-label="Route list">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Available routes</p>
+            <h2 id="resultCount">Routes</h2>
+          </div>
+          <select id="sortSelect" aria-label="Sort routes">
+            <option value="code">Sort by code</option>
+            <option value="origin">Sort by origin</option>
+            <option value="destination">Sort by destination</option>
+          </select>
+        </div>
+        <div id="routeList" class="route-list"></div>
+      </section>
+
+      <aside class="route-detail" id="routeDetail" aria-live="polite">
+        <div class="empty-state">
+          <span class="empty-icon">🚌</span>
+          <h2>Select a route</h2>
+          <p>Tap a jeepney code to see origin, destination, waypoints, and route tags.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>Starter route data based on the Cebu Jeepneys route-code index. Verify routes locally before relying on them for active commuting.</p>
+    </footer>
+  </div>
+
+  <script src="routes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
